@@ -1,0 +1,66 @@
+{
+  "_": {
+    "config_version": 1,
+    "dependencies": {
+      "python": "3.12.*"
+    }
+  },
+  "channels": {
+    "pkgs": {
+      "default": {
+        "url": "https://conda.anaconda.org/conda-forge",
+        "tokens": {}
+      }
+    }
+  },
+  "platforms": ["linux-64", "osx-64", "osx-arm64"],
+  "version": "0.1.0",
+  "environments": {
+    "base": {
+      "dependencies": {
+        "python": "3.12.*",
+        "snakemake": "8.14.*",
+        "snakemake-storage-plugin-zenodo": "0.1.*",
+        "snakemake-storage-plugin-http": "0.1.*",
+        "snakemake-storage-plugin-conda": "0.1.*",
+        "snakemake-storage-plugin-sftp": "0.1.*",
+        "snakemake-storage-plugin-gdrive": "0.1.*",
+        "snakemake-storage-plugin-gs": "0.1.*",
+        "snakemake-storage-plugin-azure": "0.1.*",
+        "snakemake-storage-plugin-dropbox": "0.1.*",
+        "snakemake-storage-plugin-gitlab": "0.1.*",
+        "snakemake-storage-plugin-github": "0.1.*",
+        "snakemake-storage-plugin-s3": "0.1.*"
+      },
+      "systems": {
+        "linux": {
+          "dependencies": ["snakemake =8.14.*"],
+          "run": ["snakemake =8.14.*"]
+        }
+      }
+    },
+    "evaluate": {
+      "dependencies": {
+        "snakemake-logger-plugin-github-status": "0.1.*"
+      },
+      "systems": {
+        "linux": {
+          "dependencies": ["python =3.12.*"],
+          "run": ["python =3.12.*"]
+        }
+      }
+    },
+    "report": {
+      "dependencies": {
+        "snakemake-storage-plugin-zenodo": "0.1.*",
+        "snakemake-storage-plugin-http": "0.1.*"
+      },
+      "systems": {
+        "linux": {
+          "dependencies": ["snakemake =8.14.*"],
+          "run": ["snakemake =8.14.*"]
+        }
+      }
+    }
+  }
+}

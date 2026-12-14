@@ -78,11 +78,15 @@ jobs:
         with:
           ref: ${{ env.WORKFLOW_REF }}
 
+      - name: Activate pixi environment
+        run: |
+          pixi run -e base --activate
+
       - name: Download reference genome
         uses: snakemake/snakemake-github-action@v2.1.2
         with:
           stagein: |
-            conda install -y --name snakemake snakemake-storage-plugin-zenodo snakemake-storage-plugin-http
+            pixi run -e base snakemake --cores 1 --sdm conda --conda-cleanup-pkgs cache resources/reference/genome.fasta
           directory: "."
           snakefile: "workflow/Snakefile"
           args: "--cores 1 --sdm conda --conda-cleanup-pkgs cache resources/reference/genome.fasta"
@@ -91,7 +95,7 @@ jobs:
         uses: snakemake/snakemake-github-action@v2.1.2
         with:
           stagein: |
-            conda install -y --name snakemake snakemake-storage-plugin-zenodo snakemake-storage-plugin-http
+            pixi run -e base snakemake --sdm conda --cores 1 --conda-cleanup-pkgs cache --until benchmark_get_truth --config benchmark=${{ matrix.sample }}
           directory: "."
           snakefile: "workflow/Snakefile"
           args: "--sdm conda --cores 1 --conda-cleanup-pkgs cache --until benchmark_get_truth --config benchmark=${{ matrix.sample }}"
@@ -100,7 +104,7 @@ jobs:
         uses: snakemake/snakemake-github-action@v2.1.2
         with:
           stagein: |
-            conda install -y --name snakemake snakemake-storage-plugin-zenodo snakemake-storage-plugin-http
+            pixi run -e base snakemake --cores 1 --sdm conda --touch resources/regions/${{ matrix.sample }}/test-regions.cov-*.bed
           directory: "."
           snakefile: "workflow/Snakefile"
           # Only touch the files for THIS matrix sample
@@ -113,16 +117,8 @@ jobs:
         with:
           directory: "."
           snakefile: "workflow/Snakefile"
-          # Storage plugins come from bioconda, so no pip is involved. The
-          # logger plugin has no bioconda/conda-forge build, so pip install it
-          # with the env's own python -- the snakemake env ships no pip binary,
-          # so a bare `pip` resolves to the system python 3.12 instead.
           stagein: |
-            conda install -y --name snakemake snakemake-storage-plugin-zenodo snakemake-storage-plugin-http
-            conda install -y --name snakemake pip
-            conda run -n snakemake python -m pip install --no-input snakemake-logger-plugin-github-status
-          args: >
-            benchmark_all
+            pixi run -e evaluate snakemake benchmark_all
             --config benchmark=${{ matrix.sample }}
             --cores 4 --sdm conda --conda-cleanup-pkgs cache
             --rerun-triggers mtime --all-temp --verbose
@@ -151,19 +147,10 @@ jobs:
           ref: ${{ env.WORKFLOW_REF }}
 
       - name: Download all results
-        uses: actions/download-artifact@v8
-        with:
-          # Merge all benchmark artifacts back into the workspace so Snakemake sees `results/`.
-          path: results/
-          merge-multiple: true
-      
-      - run: tree -L 6
-
-      - name: Create report
         uses: snakemake/snakemake-github-action@v2.1.2
         with:
           stagein: |
-            conda install -y --name snakemake snakemake-storage-plugin-zenodo snakemake-storage-plugin-http
+            pixi run -e report snakemake --report report.zip
           directory: "."
           snakefile: "workflow/Snakefile"
           args: "--report report.zip"
