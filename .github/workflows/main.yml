@@ -79,10 +79,11 @@ jobs:
           ref: ${{ env.WORKFLOW_REF }}
 
       - name: Setup pixi
-        uses: prefix-dev/pixi-action@v0.0.5
+        uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          environment: base
-          install-tasks: false
+          pixi-version: v0.87.0
+          cache: true
+          environments: base
 
       - name: Download reference genome
         uses: snakemake/snakemake-github-action@v2.1.2
