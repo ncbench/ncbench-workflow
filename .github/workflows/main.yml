@@ -78,9 +78,11 @@ jobs:
         with:
           ref: ${{ env.WORKFLOW_REF }}
 
-      - name: Activate pixi environment
-        run: |
-          pixi run -e base --activate
+      - name: Setup pixi
+        uses: prefix-dev/pixi-action@v0.0.5
+        with:
+          environment: base
+          install-tasks: false
 
       - name: Download reference genome
         uses: snakemake/snakemake-github-action@v2.1.2
@@ -145,6 +147,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ env.WORKFLOW_REF }}
+
+      - name: Setup pixi
+        uses: prefix-dev/pixi-action@v0.0.5
+        with:
+          environment: report
+          install-tasks: false
 
       - name: Download all results
         uses: snakemake/snakemake-github-action@v2.1.2
