@@ -83,7 +83,7 @@ jobs:
         with:
           pixi-version: v0.87.0
           cache: true
-          environments: base
+          environments: base evaluate report
 
       - name: Download reference genome
         uses: snakemake/snakemake-github-action@v2.1.2
