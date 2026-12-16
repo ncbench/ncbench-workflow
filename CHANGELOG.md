@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.0](https://github.com/ncbench/ncbench-workflow/compare/v1.4.0...v1.5.0) (2026-12-16)
+
+
+### Features
+
+* add deep-variant-NA12878-200M-agilent ([#51](https://github.com/ncbench/ncbench-workflow/issues/51)) ([ffa7b75](https://github.com/ncbench/ncbench-workflow/commit/ffa7b75f4b62a273cb91d0fcc9ced5bdfb43f8f8))
+
+
+### Bug Fixes
+
+* **ci:** install snakemake plugins from bioconda instead of system pip ([#74](https://github.com/ncbench/ncbench-workflow/issues/74)) ([f65e5fd](https://github.com/ncbench/ncbench-workflow/commit/f65e5fd5c6498138c7549994af6e9516d167e851))
+
 ## [1.4.0](https://github.com/ncbench/ncbench-workflow/compare/v1.3.0...v1.4.0) (2026-06-13)
 
 
